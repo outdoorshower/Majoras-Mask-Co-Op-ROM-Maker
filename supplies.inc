@@ -1,0 +1,49 @@
+// Populate the Clock Town start, then restore consumables on normal Play updates.
+#define SB(x) B(SAVE+(x))
+#define SH(x) H(SAVE+(x))
+#define SW(x) W(SAVE+(x))
+static __attribute__((noinline)) void supplies(U p){
+ if(SW(0x3ca8)||SW(0x3ca0)>=3)return;
+ SH(0x34)=SH(0x36)=0x140;SH(0x3a)=500;
+ SB(0x40)=SB(0x41)=SB(0x42)=1;SB(0xd3)=20;
+ SB(0x38)=2;
+ U mode=SH(0x3f28);
+ if(!p||(mode!=8&&mode!=9&&mode!=10)){
+  SH(0x3f2e)=96;SB(0x39)=96;
+ }
+ SH(0x46)|=0x3ff;
+ SW(0x70)=0x00010203;SB(0x74)=4;SH(0x76)=0x0607;
+ SH(0x78)=0x0809;SB(0x7a)=10;SW(0x7c)=0x0c0d0e0f;SB(0x80)=16;
+ // Keep the three trade slots, story flags, timers and photo intact.
+ SW(0x88)=0x3e384745;SW(0x8c)=0x40323a46;SW(0x90)=0x39424833;
+ SW(0x94)=0x3c3d373f;SW(0x98)=0x36344341;SW(0x9c)=0x3b444935;
+ SW(0xb8)=0x36201b;SW(0xbc)|=0x05f7ff;
+ SB(0xa1)=50;SH(0xa6)=0x2828;SH(0xa8)=0x1e28;SB(0xaa)=20;SB(0xac)=1;
+ for(U i=0;i<10;i++){
+  SB(0xc0+i)=7;
+  if(i<9)SB(0xca+i)=9;
+  if(i<4)SB(0xd4+i)=15;
+ }
+ for(U i=0;i<7;i++)SW(0xea4+i*4)=~0u;
+ SW(0xec0)=0x001e001e;
+ if(!p){
+  SH(0x6c)=0x23;SB(0x4c)=0x4f;
+  SB(0x4e)=0x1a;
+ }
+ for(U i=0;i<6;i++){
+  U old=SB(0x82+i);
+  if(p&&old!=0xff&&old!=0x12)continue;
+  U item=i<4?((0x1b1a1625u>>(24-i*8))&255):(i==4?0x15:0x12);
+  SB(0x82+i)=item;
+ }
+ if(!p)return;
+ for(U j=1;j<=3;j++){
+  U slot=SB(0x5c+j),old=SB(0x4c+j);
+  if(slot<18||slot>23||old!=0x12)continue;
+  U item=SB(0x70+slot);
+  if(old!=item){
+   SB(0x4c+j)=item;
+   ((void(*)(U,U))0x80112b40u)(p,j);
+  }
+ }
+}

@@ -1,0 +1,14 @@
+*.z64
+*.v64
+*.n64
+*.zip
+*.sav
+*.sra
+*.fla
+*.eep
+*.state*
+*.bin
+*.o
+*.elf
+__pycache__/
+symbols
