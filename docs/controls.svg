@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-labelledby="title">
+<title id="title">N64 co-op controls. Start joins or leaves. D-pad left and right choose a character. A jumps. Tap A again in midair to double-jump. Z plus C-left and D-pad down regroups the party.</title>
+<rect width="1000" height="270" rx="18" fill="#121b2c"/>
+<g font-family="DejaVu Sans, sans-serif" font-weight="bold" text-anchor="middle" fill="#f3f6fa">
+<path stroke="#394863" stroke-width="2" d="M250 28v125M500 28v125M750 28v125M30 176H970"/>
+<circle cx="125" cy="68" r="37" fill="#bf394c" stroke="#ff98a0" stroke-width="3"/>
+<text x="125" y="74" font-size="16">START</text>
+<path fill="#576881" stroke="#aab9cf" stroke-width="3" d="M353 28h44v18h26v44h-26v18h-44V90h-26V46h26Z"/>
+<path fill="white" d="M335 68l16-11v22zm80 0-16-11v22z"/>
+<g fill="#205ac6" stroke="#83b9ff" stroke-width="3">
+<circle cx="625" cy="68" r="37"/><circle cx="829" cy="68" r="34"/><circle cx="921" cy="68" r="34"/></g>
+<g font-size="34"><text x="625" y="80">A</text><text x="829" y="80">A</text><text x="921" y="80">A</text></g>
+<path fill="#9fb4cb" d="M868 60l13 8-13 8z"/>
+<g font-size="23"><text x="125" y="144">Join or leave</text><text x="375" y="144">Switch character</text><text x="625" y="144">Jump</text><text x="875" y="144">Double jump</text></g>
+<g font-size="22">
+<rect x="139" y="200" width="56" height="46" rx="11" fill="#576881"/><text x="167" y="231">Z</text>
+<text x="221" y="231">+</text><rect x="248" y="200" width="109" height="46" rx="23" fill="#f7cf53"/>
+<text x="302" y="231" fill="#121b2c">C-left</text><text x="383" y="231">+</text>
+<rect x="408" y="200" width="179" height="46" rx="11" fill="#576881"/><text x="498" y="231">D-pad down</text>
+<text x="737" y="231" fill="#92e7c2">Regroup the party</text>
+</g></g></svg>
